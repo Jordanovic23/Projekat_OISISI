@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using ConsoleClient.Controllers;
+using ConsoleClient.ConsoleView;
 using ConsoleClient.Utils;
 using Core.DAO;
 using Core.Services;
@@ -28,11 +28,11 @@ class Program
         var posetilacService = new PosetilacService(posetilacDao, adresaDao, kupovinaDao, listaZeljaDao, knjigaDao);
         var kupovinaService = new KupovinaService(kupovinaDao, posetilacDao, knjigaDao, listaZeljaDao);
 
-        var autori = new AutorKontroler(autorService);
-        var knjige = new KnjigaKontroler(knjigaService);
-        var izdavaci = new IzdavacKontroler(izdavacService);
-        var posetioci = new PosetilacKontroler(posetilacService);
-        var kupovine = new KupovinaKontroler(kupovinaService);
+        var autori = new AutorConsoleView(autorService);
+        var knjige = new KnjigaConsoleView(knjigaService);
+        var izdavaci = new IzdavacConsoleView(izdavacService);
+        var posetioci = new PosetilacConsoleView(posetilacService);
+        var kupovine = new KupovinaConsoleView(kupovinaService);
 
         try
         {

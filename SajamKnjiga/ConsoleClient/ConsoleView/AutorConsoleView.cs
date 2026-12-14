@@ -2,13 +2,13 @@
 using Core.Model;
 using Core.Services;
 
-namespace ConsoleClient.Controllers
+namespace ConsoleClient.ConsoleView
 {
-    public class AutorKontroler
+    public class AutorConsoleView
     {
         private readonly AutorService _servis;
 
-        public AutorKontroler(AutorService servis)
+        public AutorConsoleView(AutorService servis)
         {
             _servis = servis;
         }

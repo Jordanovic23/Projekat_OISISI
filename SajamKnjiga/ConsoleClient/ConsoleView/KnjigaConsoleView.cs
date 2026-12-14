@@ -2,13 +2,13 @@
 using Core.Model;
 using Core.Services;
 
-namespace ConsoleClient.Controllers
+namespace ConsoleClient.ConsoleView
 {
-    public class KnjigaKontroler
+    public class KnjigaConsoleView
     {
         private readonly KnjigaService _servis;
 
-        public KnjigaKontroler(KnjigaService servis)
+        public KnjigaConsoleView(KnjigaService servis)
         {
             _servis = servis;
         }

@@ -2,13 +2,13 @@
 using Core.Model;
 using Core.Services;
 
-namespace ConsoleClient.Controllers
+namespace ConsoleClient.ConsoleView
 {
-    public class KupovinaKontroler
+    public class KupovinaConsoleView
     {
         private readonly KupovinaService _servis;
 
-        public KupovinaKontroler(KupovinaService servis)
+        public KupovinaConsoleView(KupovinaService servis)
         {
             _servis = servis;
         }

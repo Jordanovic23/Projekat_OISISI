@@ -2,13 +2,13 @@
 using Core.Model;
 using Core.Services;
 
-namespace ConsoleClient.Controllers
+namespace ConsoleClient.ConsoleView
 {
-    public class IzdavacKontroler
+    public class IzdavacConsoleView
     {
         private readonly IzdavacService _servis;
 
-        public IzdavacKontroler(IzdavacService servis)
+        public IzdavacConsoleView(IzdavacService servis)
         {
             _servis = servis;
         }

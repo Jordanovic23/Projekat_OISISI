@@ -2,13 +2,13 @@
 using Core.Model;
 using Core.Services;
 
-namespace ConsoleClient.Controllers
+namespace ConsoleClient.ConsoleView
 {
-    public class PosetilacKontroler
+    public class PosetilacConsoleView
     {
         private readonly PosetilacService _servis;
 
-        public PosetilacKontroler(PosetilacService servis)
+        public PosetilacConsoleView(PosetilacService servis)
         {
             _servis = servis;
         }
