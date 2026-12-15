@@ -2,6 +2,7 @@
 using System.Linq;
 using Core.Model;
 using Core.Storage;
+using Core.Observer;
 
 namespace Core.DAO
 {
@@ -9,6 +10,8 @@ namespace Core.DAO
     {
         private readonly Storage<Adresa> _storage;
         private readonly List<Adresa> _adrese;
+
+        public Subject Subject { get; } = new Subject();
 
         public AdresaDAO()
         {
@@ -31,6 +34,7 @@ namespace Core.DAO
             novaAdresa.Id = GenerateId();
             _adrese.Add(novaAdresa);
             _storage.Save(_adrese);
+            Subject.NotifyObservers();
             return novaAdresa;
         }
 
@@ -48,6 +52,7 @@ namespace Core.DAO
             postojeca.Drzava = izmenjenaAdresa.Drzava;
 
             _storage.Save(_adrese);
+            Subject.NotifyObservers();
             return postojeca;
         }
 
@@ -61,6 +66,7 @@ namespace Core.DAO
 
             _adrese.Remove(adresa);
             _storage.Save(_adrese);
+            Subject.NotifyObservers();
             return adresa;
         }
 
