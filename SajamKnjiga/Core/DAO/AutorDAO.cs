@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-using System.Linq;
-using Core.Model;
+﻿using Core.Model;
+using Core.Observer;
 using Core.Storage;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
 namespace Core.DAO
 {
@@ -12,6 +12,8 @@ namespace Core.DAO
     {
         private readonly Storage<Autor> _storage;
         private readonly List<Autor> _autori;
+
+        public Subject Subject { get; } = new Subject();
 
         public AutorDAO()
         {
@@ -42,6 +44,7 @@ namespace Core.DAO
             noviAutor.Id = GenerateId();
             _autori.Add(noviAutor);
             _storage.Save(_autori);
+            Subject.NotifyObservers();
             return noviAutor;
         }
 
@@ -67,6 +70,7 @@ namespace Core.DAO
                 postojeci.BrojLK = izmenjeniAutor.BrojLK;
                 postojeci.GodineIskustva = izmenjeniAutor.GodineIskustva;
                 _storage.Save(_autori);
+                Subject.NotifyObservers();
             }
             return postojeci;
             
@@ -78,6 +82,7 @@ namespace Core.DAO
             {
                 _autori.Remove(aut);
                 _storage.Save(_autori);
+                Subject.NotifyObservers();
                 return aut;
             }
             return null;

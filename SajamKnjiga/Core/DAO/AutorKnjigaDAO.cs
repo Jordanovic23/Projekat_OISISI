@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Linq;
 using Core.Model;
+using Core.Observer;
 using Core.Storage;
 
 namespace Core.DAO
@@ -11,6 +12,9 @@ namespace Core.DAO
     {
         private readonly Storage<AutorKnjiga> _storage;
         private readonly List<AutorKnjiga> _veze;
+
+        // Posmatrači se obaveštavaju posle svake izmene podataka
+        public Subject Subject { get; } = new Subject();
 
         public AutorKnjigaDAO()
         {
@@ -28,10 +32,11 @@ namespace Core.DAO
             AutorKnjiga veza = new AutorKnjiga(autorId, knjigaId);
             _veze.Add(veza);
             _storage.Save(_veze);
+            Subject.NotifyObservers();
             return veza;
         }
 
-        public AutorKnjiga? Remove(int autorId, int knjigaId) 
+        public AutorKnjiga? Remove(int autorId, int knjigaId)
         {
             AutorKnjiga? veza = _veze.FirstOrDefault(v => v.AutorId == autorId && v.KnjigaId == knjigaId);
             if (veza == null)
@@ -40,6 +45,7 @@ namespace Core.DAO
             }
             _veze.Remove(veza);
             _storage.Save(_veze);
+            Subject.NotifyObservers();
             return veza;
         }
 
@@ -49,6 +55,7 @@ namespace Core.DAO
             if (obrisano > 0)
             {
                 _storage.Save(_veze);
+                Subject.NotifyObservers();
             }
             return obrisano;
         }
@@ -59,6 +66,7 @@ namespace Core.DAO
             if (obrisano > 0)
             {
                 _storage.Save(_veze);
+                Subject.NotifyObservers();
             }
             return obrisano;
         }
