@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ConsoleClient/ConsoleClient.csproj" />
   <Project Path="Core/Core.csproj" />
+  <Project Path="GUI/GUI.csproj" Id="db315a21-cb10-4708-98dd-7d756fa9ae58" />
 </Solution>
