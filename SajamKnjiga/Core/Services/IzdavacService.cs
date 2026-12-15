@@ -1,5 +1,6 @@
 ﻿using Core.DAO;
 using Core.Model;
+using Core.Observer;
 
 namespace Core.Services
 {
@@ -19,6 +20,8 @@ namespace Core.Services
         }
 
         public List<Izdavac> GetAll() => _izdavacDao.GetAll();
+
+        public void Subscribe(IObserver observer) => _izdavacDao.Subject.Subscribe(observer);
 
         public Izdavac? GetById(int id) => _izdavacDao.GetById(id);
 

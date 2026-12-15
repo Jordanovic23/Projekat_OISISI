@@ -1,5 +1,6 @@
 ﻿using Core.DAO;
 using Core.Model;
+using Core.Observer;
 
 namespace Core.Services
 {
@@ -22,6 +23,8 @@ namespace Core.Services
         }
 
         public List<Posetilac> GetAll() => _posetilacDao.GetAll();
+
+        public void Subscribe(IObserver observer) => _posetilacDao.Subject.Subscribe(observer);
 
         public Posetilac? GetById(int id) => _posetilacDao.GetById(id);
 

@@ -1,5 +1,6 @@
 ﻿using Core.DAO;
 using Core.Model;
+using Core.Observer;
 
 namespace Core.Services
 {
@@ -20,6 +21,8 @@ namespace Core.Services
         }
 
         public List<Kupovina> GetAll() => _kupovinaDao.GetAll();
+
+        public void Subscribe(IObserver observer) => _kupovinaDao.Subject.Subscribe(observer);
 
         public Kupovina? GetById(int id) => _kupovinaDao.GetById(id);
 

@@ -1,5 +1,6 @@
 ﻿using Core.DAO;
 using Core.Model;
+using Core.Observer;
 
 namespace Core.Services
 {
@@ -24,6 +25,8 @@ namespace Core.Services
         }
 
         public List<Knjiga> GetAll() => _knjigaDao.GetAll();
+
+        public void Subscribe(IObserver observer) => _knjigaDao.Subject.Subscribe(observer);
 
         public Knjiga? GetById(int id) => _knjigaDao.GetById(id);
 

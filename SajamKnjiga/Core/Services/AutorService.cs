@@ -1,5 +1,6 @@
 ﻿using Core.DAO;
 using Core.Model;
+using Core.Observer;
 
 namespace Core.Services
 {
@@ -23,6 +24,8 @@ namespace Core.Services
         }
 
         public List<Autor> GetAll() => _autorDao.GetAll();
+
+        public void Subscribe(IObserver observer) => _autorDao.Subject.Subscribe(observer);
 
         public Autor? GetById(int id) => _autorDao.GetById(id);
 
