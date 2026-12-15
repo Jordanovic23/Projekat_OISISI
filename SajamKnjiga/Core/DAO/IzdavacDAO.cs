@@ -49,3 +49,70 @@ namespace Core.DAO
             bool postoji = _izdavaci.Any(i => i.Sifra == izdavac.Sifra);
             if (postoji)
             {
+                return null;
+            }
+            izdavac.Id = GenerateId();
+            _izdavaci.Add(izdavac);
+            _storage.Save(_izdavaci);
+            Subject.NotifyObservers();
+            return izdavac;
+        }
+
+        public Izdavac? Update(Izdavac izdavac)
+        {
+            Izdavac? stari = GetById(izdavac.Id);
+            if (stari == null)
+                return null;
+            bool zauzetaSifra = _izdavaci.Any(i => i.Sifra == izdavac.Sifra && i.Id != izdavac.Id);
+            if (zauzetaSifra)
+            {
+                return null;
+            }
+            stari.Sifra = izdavac.Sifra;
+            stari.Naziv = izdavac.Naziv;
+            _storage.Save(_izdavaci);
+            Subject.NotifyObservers();
+            return stari;
+        }
+        public Izdavac? UpdateSef(int izdavacId, int noviSefId)
+        {
+            Izdavac? izdavac = GetById(izdavacId);
+            if (izdavac == null)
+            {
+                return null;
+            }
+            izdavac.IdSefa = noviSefId;
+            _storage.Save(_izdavaci);
+            Subject.NotifyObservers();
+            return izdavac;
+        }
+
+        public int ResetSefByAutorId(int autorId)
+        {
+            List<Izdavac> pogodjeni = _izdavaci.Where(i => i.IdSefa == autorId).ToList();
+            foreach (Izdavac izdavac in pogodjeni)
+            {
+                izdavac.IdSefa = Izdavac.BEZ_SEFA;
+                izdavac.Sef = null;
+            }
+            if (pogodjeni.Count > 0)
+            {
+                _storage.Save(_izdavaci);
+                Subject.NotifyObservers();
+            }
+            return pogodjeni.Count;
+        }
+        public Izdavac? Remove(int id)
+        {
+            Izdavac? izdavac = GetById(id);
+            if (izdavac == null)
+            {
+                return null;
+            }
+            _izdavaci.Remove(izdavac);
+            _storage.Save(_izdavaci);
+            Subject.NotifyObservers();
+            return izdavac;
+        }
+    }
+}

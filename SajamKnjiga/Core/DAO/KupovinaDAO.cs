@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Core.Model;
+using Core.Observer;
 using Core.Storage;
 
 namespace Core.DAO
@@ -10,6 +11,8 @@ namespace Core.DAO
         private readonly Storage<Kupovina> _storage;
         private readonly List<Kupovina> _kupovine;
 
+        // Posmatrači se obaveštavaju posle svake izmene podataka
+        public Subject Subject { get; } = new Subject();
 
         public KupovinaDAO()
         {
@@ -33,27 +36,30 @@ namespace Core.DAO
             novaKupovina.Id = GenerateId();
             _kupovine.Add(novaKupovina);
             _storage.Save(_kupovine);
+            Subject.NotifyObservers();
             return novaKupovina;
         }
 
-        public Kupovina? Remove(int kupovinaId) 
+        public Kupovina? Remove(int kupovinaId)
         {
             Kupovina? kupovina = GetById(kupovinaId);
-            if (kupovina == null) 
+            if (kupovina == null)
             {
                 return null;
             }
             _kupovine.Remove(kupovina);
             _storage.Save(_kupovine);
+            Subject.NotifyObservers();
             return kupovina;
         }
 
-        public int RemoveByPosetilacId(int posetilacId) 
+        public int RemoveByPosetilacId(int posetilacId)
         {
             int obrisano = _kupovine.RemoveAll(k => k.PosetilacId == posetilacId);
-            if(obrisano > 0)
+            if (obrisano > 0)
             {
                 _storage.Save(_kupovine);
+                Subject.NotifyObservers();
             }
             return obrisano;
         }
@@ -64,6 +70,7 @@ namespace Core.DAO
             if (obrisano > 0)
             {
                 _storage.Save(_kupovine);
+                Subject.NotifyObservers();
             }
             return obrisano;
         }
@@ -88,6 +95,7 @@ namespace Core.DAO
             postojeca.Ocena = izmenjenaKupovina.Ocena;
             postojeca.Komentar = izmenjenaKupovina.Komentar;
             _storage.Save(_kupovine);
+            Subject.NotifyObservers();
             return postojeca;
         }
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Core.Model;
+using Core.Observer;
 using Core.Storage;
 
 namespace Core.DAO
@@ -12,7 +13,10 @@ namespace Core.DAO
 
         private readonly Storage<Posetilac> _storage;
 
-        public PosetilacDAO() 
+        // Posmatrači se obaveštavaju posle svake izmene podataka
+        public Subject Subject { get; } = new Subject();
+
+        public PosetilacDAO()
         {
             _storage = new Storage<Posetilac>("posetioci.csv");
             _posetioci = _storage.Load();
@@ -26,7 +30,7 @@ namespace Core.DAO
                 return _posetioci.Max(p => p.Id) + 1;
         }
 
-        public Posetilac? Add(Posetilac posetilac) 
+        public Posetilac? Add(Posetilac posetilac)
         {
             bool postoji = _posetioci.Any(p => p.BrojClanskeKarte == posetilac.BrojClanskeKarte);
 
@@ -38,17 +42,18 @@ namespace Core.DAO
             posetilac.Id = GenerateId();
             _posetioci.Add(posetilac);
             _storage.Save(_posetioci);
+            Subject.NotifyObservers();
             return posetilac;
         }
 
-        public Posetilac? Update(Posetilac posetilac) 
+        public Posetilac? Update(Posetilac posetilac)
         {
             bool zauzeta = _posetioci.Any(p => p.BrojClanskeKarte == posetilac.BrojClanskeKarte && p.Id != posetilac.Id);
             if (zauzeta)
                 return null;
 
             Posetilac? stari = GetById(posetilac.Id);
-            if(stari == null)
+            if (stari == null)
                 return null;
             stari.Ime = posetilac.Ime;
             stari.Prezime = posetilac.Prezime;
@@ -61,10 +66,11 @@ namespace Core.DAO
             stari.Status = posetilac.Status;
 
             _storage.Save(_posetioci);
+            Subject.NotifyObservers();
             return stari;
         }
 
-        public Posetilac? Remove(int id) 
+        public Posetilac? Remove(int id)
         {
             Posetilac? posetilac = GetById(id);
             if (posetilac == null)
@@ -73,6 +79,7 @@ namespace Core.DAO
             }
             _posetioci.Remove(posetilac);
             _storage.Save(_posetioci);
+            Subject.NotifyObservers();
             return posetilac;
         }
 
@@ -86,7 +93,7 @@ namespace Core.DAO
             return _posetioci.Find(p => p.BrojClanskeKarte == brojClanskeKarte);
         }
 
-        // Vraca kopiju liste posetilaca, da bi se izbeglo da neko spolja menja listu direktno
+        // Vraća kopiju liste posetilaca, da bi se izbeglo da neko spolja menja listu direktno
         public List<Posetilac> GetAll()
         {
             return _posetioci.ToList();
