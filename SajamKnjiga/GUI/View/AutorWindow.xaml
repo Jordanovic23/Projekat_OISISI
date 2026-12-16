@@ -1,0 +1,114 @@
+﻿<Window x:Class="GUI.View.AutorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje autora"
+        Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+
+    <Window.Resources>
+        <!-- Preuzeto sa vezbi (Termin 8 - ValidationExample): poruka o gresci ispod polja -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder />
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" FontSize="11" />
+            </StackPanel>
+        </ControlTemplate>
+
+        <!-- Zajednicki izgled za sva polja forme -->
+        <Style TargetType="TextBox">
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}" />
+            <Setter Property="Margin" Value="0,4,0,18" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}" />
+            <Setter Property="Margin" Value="0,4,0,18" />
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Margin" Value="0,2,10,0" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="12">
+
+        <!-- Dugmad na dnu dijaloga -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <!-- Potvrdi je aktivno samo kad su sva polja ispravna (spec 8.10) -->
+            <Button Content="Potvrdi" Width="90" Margin="0,0,8,0"
+                    IsEnabled="{Binding Autor.IsValid}" Click="Potvrdi_Click" />
+            <!-- IsCancel: dugme samo zatvara dijalog bez cuvanja -->
+            <Button Content="Odustani" Width="90" IsCancel="True" />
+        </StackPanel>
+
+        <TabControl>
+            <TabItem Header="Informacije">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Content="Ime:" />
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                             Text="{Binding Autor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="1" Content="Prezime:" />
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                             Text="{Binding Autor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="2" Content="Datum rođenja:" />
+                    <DatePicker Grid.Row="2" Grid.Column="1"
+                                SelectedDate="{Binding Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="3" Content="Broj lične karte:" />
+                    <TextBox Grid.Row="3" Grid.Column="1"
+                             Text="{Binding Autor.BrojLK, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="4" Content="Telefon:" />
+                    <TextBox Grid.Row="4" Grid.Column="1"
+                             Text="{Binding Autor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="5" Content="E-mail:" />
+                    <TextBox Grid.Row="5" Grid.Column="1"
+                             Text="{Binding Autor.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="6" Content="Godine iskustva:" />
+                    <TextBox Grid.Row="6" Grid.Column="1"
+                             Text="{Binding Autor.GodineIskustva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="7" Content="Ulica:" />
+                    <TextBox Grid.Row="7" Grid.Column="1"
+                             Text="{Binding Autor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="8" Content="Broj:" />
+                    <TextBox Grid.Row="8" Grid.Column="1"
+                             Text="{Binding Autor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="9" Content="Grad:" />
+                    <TextBox Grid.Row="9" Grid.Column="1"
+                             Text="{Binding Autor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+                    <Label Grid.Row="10" Content="Država:" />
+                    <TextBox Grid.Row="10" Grid.Column="1"
+                             Text="{Binding Autor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

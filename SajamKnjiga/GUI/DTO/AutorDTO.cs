@@ -1,12 +1,14 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using Core.Model;
 
 namespace GUI.DTO
 {
-    // DTO za autora, po uzoru na VehicleDTO sa vezbi (Termin 5/7).
+    // DTO za autora, po uzoru na VehicleDTO sa vezbi (Termin 5/7/8).
     // Spaja autora i njegovu adresu (veza 1-1) u jedan objekat koji koristi prozor.
-    public class AutorDTO : INotifyPropertyChanged
+    // IDataErrorInfo: validacija polja forme, kao u ValidationExample sa vezbi 8.
+    public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
 
@@ -29,8 +31,9 @@ namespace GUI.DTO
         private string _brojLK = "";
         public string BrojLK { get => _brojLK; set => Postavi(ref _brojLK, value); }
 
-        private int _godineIskustva;
-        public int GodineIskustva { get => _godineIskustva; set => Postavi(ref _godineIskustva, value); }
+        // String a ne int: tako i neispravan unos (npr. "abc") stigne do validacije
+        private string _godineIskustva = "";
+        public string GodineIskustva { get => _godineIskustva; set => Postavi(ref _godineIskustva, value); }
 
         // Adresa autora
         private string _ulica = "";
@@ -56,7 +59,7 @@ namespace GUI.DTO
             _telefon = autor.Telefon;
             _email = autor.Email;
             _brojLK = autor.BrojLK;
-            _godineIskustva = autor.GodineIskustva;
+            _godineIskustva = autor.GodineIskustva.ToString();
 
             if (adresa != null)
             {
@@ -67,18 +70,87 @@ namespace GUI.DTO
             }
         }
 
-        // Pravi model za Core sloj (pri dodavanju i izmeni)
+        // Pravi model za Core sloj (pri dodavanju i izmeni). Poziva se samo kad je IsValid == true.
         public Autor ToAutor()
         {
-            DateOnly datum = DatumRodjenja.HasValue ? DateOnly.FromDateTime(DatumRodjenja.Value) : default;
+            DateOnly datum = DateOnly.FromDateTime(DatumRodjenja!.Value);
             return new Autor(Id, Ime.Trim(), Prezime.Trim(), datum, 0, Telefon.Trim(),
-                             Email.Trim(), BrojLK.Trim(), GodineIskustva);
+                             Email.Trim(), BrojLK.Trim(), int.Parse(GodineIskustva.Trim()));
         }
 
         public Adresa ToAdresa()
         {
             return new Adresa(0, Ulica.Trim(), Broj.Trim(), Grad.Trim(), Drzava.Trim());
         }
+
+        // ===== Validacija (IDataErrorInfo, po uzoru na vezbe 8) =====
+
+        private static readonly Regex _samoSlova = new Regex(@"^[\p{L}][\p{L} '\-]*$");
+        private static readonly Regex _telefonRegex = new Regex(@"^\+?[0-9]{6,15}$");
+        private static readonly Regex _emailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+        private static readonly Regex _brojLKRegex = new Regex(@"^[0-9]{9}$");
+
+        private static readonly string[] _validiranaPolja =
+        {
+            nameof(Ime), nameof(Prezime), nameof(DatumRodjenja), nameof(Telefon), nameof(Email),
+            nameof(BrojLK), nameof(GodineIskustva), nameof(Ulica), nameof(Broj), nameof(Grad), nameof(Drzava)
+        };
+
+        // Greska za ceo objekat (ne koristimo, greske su po poljima)
+        public string Error => string.Empty;
+
+        // WPF poziva ovo za svako polje; prazan string = polje je ispravno
+        public string this[string columnName]
+        {
+            get
+            {
+                switch (columnName)
+                {
+                    case nameof(Ime):
+                        return ProveriTekst(Ime, "Ime", _samoSlova, "Ime sme da sadrži samo slova.");
+                    case nameof(Prezime):
+                        return ProveriTekst(Prezime, "Prezime", _samoSlova, "Prezime sme da sadrži samo slova.");
+                    case nameof(DatumRodjenja):
+                        if (DatumRodjenja == null) return "Datum rođenja je obavezan.";
+                        if (DatumRodjenja.Value.Date > DateTime.Today) return "Datum ne sme biti u budućnosti.";
+                        return string.Empty;
+                    case nameof(Telefon):
+                        return ProveriTekst(Telefon, "Telefon", _telefonRegex, "Telefon: 6-15 cifara, može početi sa +.");
+                    case nameof(Email):
+                        return ProveriTekst(Email, "E-mail", _emailRegex, "E-mail nije u ispravnom formatu.");
+                    case nameof(BrojLK):
+                        return ProveriTekst(BrojLK, "Broj lične karte", _brojLKRegex, "Broj lične karte ima tačno 9 cifara.");
+                    case nameof(GodineIskustva):
+                        if (string.IsNullOrWhiteSpace(GodineIskustva)) return "Godine iskustva su obavezne.";
+                        if (!int.TryParse(GodineIskustva.Trim(), out int godine) || godine < 0 || godine > 80)
+                            return "Unesite ceo broj od 0 do 80.";
+                        return string.Empty;
+                    case nameof(Ulica):
+                        return ProveriTekst(Ulica, "Ulica", null, null);
+                    case nameof(Broj):
+                        return ProveriTekst(Broj, "Broj", null, null);
+                    case nameof(Grad):
+                        return ProveriTekst(Grad, "Grad", _samoSlova, "Grad sme da sadrži samo slova.");
+                    case nameof(Drzava):
+                        return ProveriTekst(Drzava, "Država", _samoSlova, "Država sme da sadrži samo slova.");
+                }
+                return string.Empty;
+            }
+        }
+
+        // Zajednicka provera za tekstualna polja: obavezno, bez ';' (kvari CSV), opciono format
+        private static string ProveriTekst(string vrednost, string naziv, Regex? format, string? porukaFormat)
+        {
+            if (string.IsNullOrWhiteSpace(vrednost)) return $"{naziv} je obavezno polje.";
+            if (vrednost.Contains(';')) return "Znak ';' nije dozvoljen.";
+            if (format != null && !format.IsMatch(vrednost.Trim())) return porukaFormat ?? "Neispravan format.";
+            return string.Empty;
+        }
+
+        // True ako su sva polja ispravna; za ovo je vezano dugme Potvrdi
+        public bool IsValid => _validiranaPolja.All(polje => string.IsNullOrEmpty(this[polje]));
+
+        // ===== INotifyPropertyChanged =====
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -93,6 +165,8 @@ namespace GUI.DTO
             if (EqualityComparer<T>.Default.Equals(polje, vrednost)) return;
             polje = vrednost;
             OnPropertyChanged(naziv);
+            // Svaka promena polja moze promeniti i to da li je cela forma ispravna
+            OnPropertyChanged(nameof(IsValid));
         }
     }
 }
