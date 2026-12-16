@@ -10,6 +10,7 @@ namespace GUI
         // Kontroleri koje koriste prozori. Prave se jednom, pri pokretanju.
         public AutorController AutorController { get; private set; } = null!;
         public KnjigaController KnjigaController { get; private set; } = null!;
+        public PosetilacController PosetilacController { get; private set; } = null!;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -47,12 +48,11 @@ namespace GUI
 
             var autorService = new AutorService(autorDao, adresaDao, autorKnjigaDao, izdavacDao, knjigaDao);
             var knjigaService = new KnjigaService(knjigaDao, autorDao, izdavacDao, autorKnjigaDao, kupovinaDao, listaZeljaDao);
+            var posetilacService = new PosetilacService(posetilacDao, adresaDao, kupovinaDao, listaZeljaDao, knjigaDao);
 
             AutorController = new AutorController(autorService);
             KnjigaController = new KnjigaController(knjigaService);
-
-            // Ovde Student 1 dodaje svoje kontrolere (npr. PosetilacController),
-            // koristeci iste DAO objekte iznad.
+            PosetilacController = new PosetilacController(posetilacService);
         }
     }
 }
