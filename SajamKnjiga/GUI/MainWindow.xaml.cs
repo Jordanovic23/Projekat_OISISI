@@ -187,8 +187,33 @@ namespace GUI
         private void ObrisiKnjigu() => NijeImplementirano();  // korak 7
 
         // ----- Posetioci i knjige (Student 1) -----
-        private void DodajPosetioca() => NijeImplementirano();
-        private void IzmeniPosetioca() => NijeImplementirano();
+        private void DodajPosetioca() 
+        {
+            var dijalog = new PosetilacWindow(_posetilacController) { Owner = this };
+            dijalog.ShowDialog();
+        }
+        
+        // 8.11: izmena oznacenog posetioca, dijalog centriran u odnosu na glavni prozor
+        private void IzmeniPosetioca()
+        {
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show(this, "Označite posetioca u tabeli koga želite da izmenite.", "Izmena posetioca",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // Forma dobija NOVI DTO napravljen iz podataka u Core-u, a ne red iz tabele.
+            // Tako se tabela ne menja dok korisnik kuca, nego tek kad potvrdi
+            // (a ako klikne Odustani, ostaje kako je bila).
+            Posetilac? posetilac = _posetilacController.GetById(SelectedPosetilac.Id);
+            if (posetilac == null) return;
+            PosetilacDTO zaIzmenu = new PosetilacDTO(posetilac, _posetilacController.GetAdresa(posetilac));
+
+            PosetilacWindow dijalog = new PosetilacWindow(_posetilacController, zaIzmenu) { Owner = this };
+            dijalog.ShowDialog();
+            // Tabelu ne osvezavamo rucno: PosetilacDAO javlja promenu i poziva Update() (Observer)
+        }
         private void ObrisiPosetioca() => NijeImplementirano();
         private void DodajKnjigu() => NijeImplementirano();
         private void IzmeniKnjigu() => NijeImplementirano();

@@ -1,0 +1,105 @@
+﻿<Window x:Class="GUI.View.PosetilacWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje posetioca"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        ShowInTaskbar="False">
+
+    <Window.Resources>
+        <!-- Kad polje nije ispravno, poruka o gresci se prikazuje kao tooltip -->
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Width" Value="250" />
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="ToolTip"
+                            Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="Broj članske karte:" />
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 Text="{Binding Posetilac.BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="1" Content="Ime:" />
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 Text="{Binding Posetilac.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="2" Content="Prezime:" />
+        <TextBox Grid.Row="2" Grid.Column="1"
+                 Text="{Binding Posetilac.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="3" Content="Datum rođenja:" />
+        <DatePicker Grid.Row="3" Grid.Column="1" Margin="0,3"
+                    SelectedDate="{Binding Posetilac.DatumRodjenja, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="4" Content="Kontakt telefon:" />
+        <TextBox Grid.Row="4" Grid.Column="1"
+                 Text="{Binding Posetilac.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="5" Content="E-mail:" />
+        <TextBox Grid.Row="5" Grid.Column="1"
+                 Text="{Binding Posetilac.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="6" Content="Trenutna godina članstva:" />
+        <TextBox Grid.Row="6" Grid.Column="1"
+                 Text="{Binding Posetilac.TrenutnaGodinaClanstva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="7" Content="Status:" />
+        <ComboBox Grid.Row="7" Grid.Column="1" Margin="0,3"
+                  ItemsSource="{Binding Statusi}"
+                  SelectedItem="{Binding Posetilac.Status}" />
+
+        <Label Grid.Row="8" Content="Ulica:" />
+        <TextBox Grid.Row="8" Grid.Column="1"
+                 Text="{Binding Posetilac.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="9" Content="Broj:" />
+        <TextBox Grid.Row="9" Grid.Column="1"
+                 Text="{Binding Posetilac.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="10" Content="Grad:" />
+        <TextBox Grid.Row="10" Grid.Column="1"
+                 Text="{Binding Posetilac.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <Label Grid.Row="11" Content="Država:" />
+        <TextBox Grid.Row="11" Grid.Column="1"
+                 Text="{Binding Posetilac.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+
+        <StackPanel Grid.Row="12" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Potvrdi" Width="90" Margin="0,0,8,0"
+                    IsDefault="True" Click="Potvrdi_Click"
+                    IsEnabled="{Binding Posetilac.IsValid}" />
+            <Button Content="Odustani" Width="90" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

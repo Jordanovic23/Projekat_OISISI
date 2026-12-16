@@ -59,9 +59,8 @@
             <Separator />
             <StatusBarItem>
                 <!-- Naziv aktivnog taba se vezuje direktno za izabrani tab (binding), umesto da se 
-                     upisuje iz koda. TabControl prvi tab bira sam, tek posle konstruktora prozora, 
-                     pa ga kod pri pokretanju nije video.
-                     Binding WPF osvezava sam pri svakoj promeni taba, ukljucujuci i taj pocetni izbor. -->
+                     upisuje iz koda. Upis iz koda pri pokretanju nije prikazivao naziv prvog taba, a binding WPF 
+                     osvezava sam pri svakoj promeni izabranog taba, ukljucujuci i pocetni izbor. -->
                 <TextBlock x:Name="AktivniTabText" 
                            Text="{Binding SelectedItem.Header, ElementName=GlavniTabovi}"/>
             </StatusBarItem>
