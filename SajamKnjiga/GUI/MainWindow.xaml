@@ -15,7 +15,40 @@
         <Menu x:Name="GlavniMeni" DockPanel.Dock="Top" />
 
         <!-- #toolbar (8.7) - Student 2 -->
-        <ToolBarTray x:Name="GlavniToolbar" DockPanel.Dock="Top" />
+        <!-- Izgled kao na slici 3 iz specifikacije: dugmad levo, pretraga desno -->
+        <Border DockPanel.Dock="Top" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <DockPanel x:Name="GlavniToolbar" Background="#F0F0F0">
+
+                <!-- Pretraga: zalepljena desno -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="4,2">
+                    <TextBox x:Name="PretragaTextBox" Width="220"
+                             VerticalContentAlignment="Center"
+                             ToolTip="Unesite kriterijum pretrage" />
+                    <Button x:Name="PretragaButton" ToolTip="Pretraži tabelu aktivnog taba"
+                            Click="Pretraga_Click" Margin="4,0,0,0"
+                            Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                        <Image Source="/Icons/pretraga.png" Width="24" Height="24" />
+                    </Button>
+                </StackPanel>
+
+                <!-- Dugmad: levo, isti ravan stil kao dugmad u toolbaru -->
+                <StackPanel Orientation="Horizontal" Margin="4,2">
+                    <Button x:Name="DodajButton" ToolTip="Dodaj novi entitet" Click="Dodaj_Click"
+                            Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Margin="0,0,4,0">
+                        <Image Source="/Icons/dodaj.png" Width="24" Height="24" />
+                    </Button>
+                    <Button x:Name="IzmeniButton" ToolTip="Izmeni označeni entitet" Click="Izmeni_Click"
+                            Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Margin="0,0,4,0">
+                        <Image Source="/Icons/izmeni.png" Width="24" Height="24" />
+                    </Button>
+                    <Button x:Name="ObrisiButton" ToolTip="Obriši označeni entitet" Click="Obrisi_Click"
+                            Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                        <Image Source="/Icons/obrisi.png" Width="24" Height="24" />
+                    </Button>
+                </StackPanel>
+
+            </DockPanel>
+        </Border>
 
         <!-- #status_bar (8.8) - Student 1 -->
         <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom" />

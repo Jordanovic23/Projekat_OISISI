@@ -71,5 +71,63 @@ namespace GUI
                 Knjige.Add(new KnjigaDTO(knjiga));
             }
         }
+
+        // ===== Toolbar (8.7) =====
+        // Iste metode koristi i meni (Student 1): File > New, Edit > Edit, Edit > Delete
+
+        private void Dodaj_Click(object sender, RoutedEventArgs e)
+        {
+            if (GlavniTabovi.SelectedItem == TabAutori)
+                DodajAutora();
+            else if (GlavniTabovi.SelectedItem == TabKnjige)
+                DodajKnjigu();
+            else
+                DodajPosetioca();
+        }
+
+        private void Izmeni_Click(object sender, RoutedEventArgs e)
+        {
+            if (GlavniTabovi.SelectedItem == TabAutori)
+                IzmeniAutora();
+            else if (GlavniTabovi.SelectedItem == TabKnjige)
+                IzmeniKnjigu();
+            else
+                IzmeniPosetioca();
+        }
+
+        private void Obrisi_Click(object sender, RoutedEventArgs e)
+        {
+            if (GlavniTabovi.SelectedItem == TabAutori)
+                ObrisiAutora();
+            else if (GlavniTabovi.SelectedItem == TabKnjige)
+                ObrisiKnjigu();
+            else
+                ObrisiPosetioca();
+        }
+
+        // Pretraga je tacka 8.19 (posle KT2); polje i dugme postoje jer ih trazi 8.7
+        private void Pretraga_Click(object sender, RoutedEventArgs e)
+        {
+            NijeImplementirano();
+        }
+
+        // ----- Autori i knjige (Student 2) -----
+        private void DodajAutora() => NijeImplementirano();   // korak 5
+        private void IzmeniAutora() => NijeImplementirano();  // korak 6
+        private void ObrisiAutora() => NijeImplementirano();  // korak 7
+        private void ObrisiKnjigu() => NijeImplementirano();  // korak 7
+
+        // ----- Posetioci i knjige (Student 1) -----
+        private void DodajPosetioca() => NijeImplementirano();
+        private void IzmeniPosetioca() => NijeImplementirano();
+        private void ObrisiPosetioca() => NijeImplementirano();
+        private void DodajKnjigu() => NijeImplementirano();
+        private void IzmeniKnjigu() => NijeImplementirano();
+
+        private void NijeImplementirano()
+        {
+            MessageBox.Show("Ova funkcionalnost još nije implementirana.", "Obaveštenje",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
 }
