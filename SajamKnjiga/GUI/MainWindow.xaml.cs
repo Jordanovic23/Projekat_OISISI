@@ -17,14 +17,16 @@ namespace GUI
 
         private readonly AutorController _autorController;
         private readonly KnjigaController _knjigaController;
+        private readonly PosetilacController _posetilacController;
 
         // Kolekcije koje su vezane za tabele (ItemsSource u XAML-u)
         public ObservableCollection<AutorDTO> Autori { get; } = new ObservableCollection<AutorDTO>();
         public ObservableCollection<KnjigaDTO> Knjige { get; } = new ObservableCollection<KnjigaDTO>();
-
+        public ObservableCollection<PosetilacDTO> Posetioci { get; } = new ObservableCollection<PosetilacDTO>();
         // Označeni red u tabeli (SelectedItem u XAML-u), treba za izmenu i brisanje
         public AutorDTO? SelectedAutor { get; set; }
         public KnjigaDTO? SelectedKnjiga { get; set; }
+        public PosetilacDTO? SelectedPosetilac { get; set; }
 
         public MainWindow()
         {
@@ -37,10 +39,12 @@ namespace GUI
             App app = (App)Application.Current;
             _autorController = app.AutorController;
             _knjigaController = app.KnjigaController;
+            _posetilacController = app.PosetilacController;
 
             // Prijava na promene: prozor -> kontroler -> servis -> DAO.Subject
             _autorController.Subscribe(this);
             _knjigaController.Subscribe(this);
+            _posetilacController.Subscribe(this);
 
             // Binding-zi u XAML-u ({Binding Autori} ...) traže podatke u ovom objektu
             DataContext = this;
@@ -53,6 +57,7 @@ namespace GUI
         {
             OsveziAutore();
             OsveziKnjige();
+            OsveziPosetioce();
         }
 
         private void OsveziAutore()
@@ -70,6 +75,15 @@ namespace GUI
             foreach (Knjiga knjiga in _knjigaController.GetAll())
             {
                 Knjige.Add(new KnjigaDTO(knjiga));
+            }
+        }
+
+        private void OsveziPosetioce()
+        {
+            Posetioci.Clear();
+            foreach (Posetilac posetilac in _posetilacController.GetAll())
+            {
+                Posetioci.Add(new PosetilacDTO(posetilac, _posetilacController.GetAdresa(posetilac)));
             }
         }
 
