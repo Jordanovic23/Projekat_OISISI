@@ -1,24 +1,19 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace GUI
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
+        // Spec 8.5: prozor inicijalno zauzima 3/4 širine i visine ekrana
+        private const double UDEO_EKRANA = 0.75;
+
         public MainWindow()
         {
             InitializeComponent();
+
+            Width = SystemParameters.PrimaryScreenWidth * UDEO_EKRANA;
+            Height = SystemParameters.PrimaryScreenHeight * UDEO_EKRANA;
+            // Centriranje je podešeno u XAML-u: WindowStartupLocation="CenterScreen"
         }
     }
 }

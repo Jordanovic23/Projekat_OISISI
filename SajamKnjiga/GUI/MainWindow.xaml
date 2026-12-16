@@ -3,10 +3,41 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Sajam knjiga"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="800" MinHeight="500">
 
-    </Grid>
+    <!-- #glavni_prozor (8.5): Menu Bar, Toolbar, centralni panel sa tabovima i Status Bar -->
+    <DockPanel>
+
+        <!-- #menu_bar (8.6) - Student 1 -->
+        <Menu x:Name="GlavniMeni" DockPanel.Dock="Top" />
+
+        <!-- #toolbar (8.7) - Student 2 -->
+        <ToolBarTray x:Name="GlavniToolbar" DockPanel.Dock="Top" />
+
+        <!-- #status_bar (8.8) - Student 1 -->
+        <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom" />
+
+        <!-- Centralni panel: poslednji element u DockPanel-u zauzima sav preostali prostor -->
+        <TabControl x:Name="GlavniTabovi">
+
+            <TabItem x:Name="TabPosetioci" Header="Posetioci">
+                <!-- #prikaz_posetilaca (8.9) - Student 1 -->
+                <Grid />
+            </TabItem>
+
+            <TabItem x:Name="TabAutori" Header="Autori">
+                <!-- #prikaz_autora (8.9) - Student 2 -->
+                <Grid />
+            </TabItem>
+
+            <TabItem x:Name="TabKnjige" Header="Knjige">
+                <!-- #prikaz_knjiga (8.9) - Student 2 -->
+                <Grid />
+            </TabItem>
+
+        </TabControl>
+    </DockPanel>
 </Window>
