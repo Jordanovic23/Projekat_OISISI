@@ -58,7 +58,21 @@
 
             <TabItem x:Name="TabPosetioci" Header="Posetioci">
                 <!-- #prikaz_posetilaca (8.9) - Student 1 -->
-                <Grid />
+                <DataGrid x:Name="PosetiociDataGrid"
+                          ItemsSource="{Binding Posetioci}"
+                          SelectedItem="{Binding SelectedPosetilac}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserSortColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}" Width="*" />
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaPrikaz}" Width="2*" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem x:Name="TabAutori" Header="Autori">
