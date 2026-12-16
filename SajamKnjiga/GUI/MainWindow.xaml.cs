@@ -1,11 +1,29 @@
-﻿using System.Windows;
+﻿using System.Collections.ObjectModel;
+using System.Windows;
+using Core.Model;
+using Core.Observer;
+using GUI.Controller;
+using GUI.DTO;
 
 namespace GUI
 {
-    public partial class MainWindow : Window
+    // Glavni prozor je posmatrac (Observer): kad se autori ili knjige promene,
+    // DAO pozove Update() i tabele se osveze.
+    public partial class MainWindow : Window, IObserver
     {
-        // Spec 8.5: prozor inicijalno zauzima 3/4 širine i visine ekrana
+        // Spec 8.5: prozor inicijalno zauzima 3/4 sirine i visine ekrana
         private const double UDEO_EKRANA = 0.75;
+
+        private readonly AutorController _autorController;
+        private readonly KnjigaController _knjigaController;
+
+        // Kolekcije koje su vezane za tabele (ItemsSource u XAML-u)
+        public ObservableCollection<AutorDTO> Autori { get; } = new ObservableCollection<AutorDTO>();
+        public ObservableCollection<KnjigaDTO> Knjige { get; } = new ObservableCollection<KnjigaDTO>();
+
+        // Označeni red u tabeli (SelectedItem u XAML-u), treba za izmenu i brisanje
+        public AutorDTO? SelectedAutor { get; set; }
+        public KnjigaDTO? SelectedKnjiga { get; set; }
 
         public MainWindow()
         {
@@ -14,6 +32,44 @@ namespace GUI
             Width = SystemParameters.PrimaryScreenWidth * UDEO_EKRANA;
             Height = SystemParameters.PrimaryScreenHeight * UDEO_EKRANA;
             // Centriranje je podešeno u XAML-u: WindowStartupLocation="CenterScreen"
+
+            App app = (App)Application.Current;
+            _autorController = app.AutorController;
+            _knjigaController = app.KnjigaController;
+
+            // Prijava na promene: prozor -> kontroler -> servis -> DAO.Subject
+            _autorController.Subscribe(this);
+            _knjigaController.Subscribe(this);
+
+            // Binding-zi u XAML-u ({Binding Autori} ...) traže podatke u ovom objektu
+            DataContext = this;
+
+            Update();
+        }
+
+        // Poziva ga Subject iz DAO-a posle svake izmene podataka
+        public void Update()
+        {
+            OsveziAutore();
+            OsveziKnjige();
+        }
+
+        private void OsveziAutore()
+        {
+            Autori.Clear();
+            foreach (Autor autor in _autorController.GetAll())
+            {
+                Autori.Add(new AutorDTO(autor, _autorController.GetAdresa(autor)));
+            }
+        }
+
+        private void OsveziKnjige()
+        {
+            Knjige.Clear();
+            foreach (Knjiga knjiga in _knjigaController.GetAll())
+            {
+                Knjige.Add(new KnjigaDTO(knjiga));
+            }
         }
     }
 }
