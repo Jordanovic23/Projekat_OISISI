@@ -183,8 +183,6 @@ namespace GUI
             dijalog.ShowDialog();
             // Tabelu ne osvezavamo rucno: AutorDAO javlja promenu i poziva Update() (Observer)
         }
-        private void ObrisiAutora() => NijeImplementirano();  // korak 7
-        private void ObrisiKnjigu() => NijeImplementirano();  // korak 7
 
         // ----- Posetioci i knjige (Student 1) -----
         private void DodajPosetioca() 
@@ -214,7 +212,86 @@ namespace GUI
             dijalog.ShowDialog();
             // Tabelu ne osvezavamo rucno: PosetilacDAO javlja promenu i poziva Update() (Observer)
         }
-        private void ObrisiPosetioca() => NijeImplementirano();
+
+        // Zajednicki dijalog za potvrdu brisanja (8.12, slika 7). Podrazumevano dugme je "Ne",
+        // da Enter slucajno ne obrise entitet.
+        private bool PotvrdiBrisanje(string pitanje, string naslov)
+        {
+            return MessageBox.Show(this, pitanje, naslov, MessageBoxButton.YesNo,
+                MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+        }
+
+        // 8.12: brisanje oznacenog autora uz potvrdu
+        private void ObrisiAutora()
+        {
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show(this, "Označite autora u tabeli koga želite da obrišete.", "Brisanje autora",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (!PotvrdiBrisanje($"Da li ste sigurni da želite da obrišete autora {SelectedAutor.Ime} {SelectedAutor.Prezime}?\n" +
+                                 "Njegove knjige ostaju u sistemu, a ako je šef nekog izdavača, izdavač ostaje bez šefa.",
+                                 "Brisanje autora"))
+                return;
+
+            try
+            {
+                _autorController.Remove(SelectedAutor.Id);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        // 8.12: brisanje oznacene knjige uz potvrdu
+        private void ObrisiKnjigu()
+        {
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show(this, "Označite knjigu u tabeli koju želite da obrišete.", "Brisanje knjige",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (!PotvrdiBrisanje($"Da li ste sigurni da želite da obrišete knjigu \"{SelectedKnjiga.Naziv}\"?\n" +
+                                 "Biće obrisane i njene kupovine i stavke na listama želja.", "Brisanje knjige"))
+                return;
+
+            try
+            {
+                _knjigaController.Remove(SelectedKnjiga.Id);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ObrisiPosetioca()
+        {
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show(this, "Označite posetioca u tabeli koga želite da obrišete.", "Brisanje posetioca",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (!PotvrdiBrisanje($"Da li ste sigurni da želite da obrišete posetioca {SelectedPosetilac.Ime} {SelectedPosetilac.Prezime}?\n" +
+                                 "Biće obrisane i njegove kupovine i lista želja.", "Brisanje posetioca"))
+                return;
+
+            try
+            {
+                _posetilacController.Remove(SelectedPosetilac.Id);
+                // Tabelu ne osvezavamo rucno: PosetilacDAO javlja promenu i poziva Update() (Observer)
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void DodajKnjigu() => NijeImplementirano();
         private void IzmeniKnjigu() => NijeImplementirano();
 
