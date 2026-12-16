@@ -4,6 +4,7 @@ using Core.Model;
 using Core.Observer;
 using GUI.Controller;
 using GUI.DTO;
+using GUI.View;
 
 namespace GUI
 {
@@ -112,8 +113,33 @@ namespace GUI
         }
 
         // ----- Autori i knjige (Student 2) -----
-        private void DodajAutora() => NijeImplementirano();   // korak 5
-        private void IzmeniAutora() => NijeImplementirano();  // korak 6
+        private void DodajAutora()
+        {
+            AutorWindow dijalog = new AutorWindow(_autorController) { Owner = this };
+            dijalog.ShowDialog();
+            // Tabelu ne osvezavamo rucno: AutorDAO javlja promenu i poziva Update() (Observer)
+        }
+        // 8.11: izmena oznacenog autora, dijalog centriran u odnosu na glavni prozor
+        private void IzmeniAutora()
+        {
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show(this, "Označite autora u tabeli koga želite da izmenite.", "Izmena autora",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // Forma dobija NOVI DTO napravljen iz podataka u Core-u, a ne red iz tabele.
+            // Tako se tabela ne menja dok korisnik kuca, nego tek kad potvrdi
+            // (a ako klikne Odustani, ostaje kako je bila).
+            Autor? autor = _autorController.GetById(SelectedAutor.Id);
+            if (autor == null) return;
+            AutorDTO zaIzmenu = new AutorDTO(autor, _autorController.GetAdresa(autor));
+
+            AutorWindow dijalog = new AutorWindow(_autorController, zaIzmenu) { Owner = this };
+            dijalog.ShowDialog();
+            // Tabelu ne osvezavamo rucno: AutorDAO javlja promenu i poziva Update() (Observer)
+        }
         private void ObrisiAutora() => NijeImplementirano();  // korak 7
         private void ObrisiKnjigu() => NijeImplementirano();  // korak 7
 
