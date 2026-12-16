@@ -5,6 +5,8 @@ using Core.Observer;
 using GUI.Controller;
 using GUI.DTO;
 using GUI.View;
+using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace GUI
 {
@@ -19,6 +21,9 @@ namespace GUI
         private readonly KnjigaController _knjigaController;
         private readonly PosetilacController _posetilacController;
 
+        // Osvezava datum i vreme u status baru svake sekunde (8.8)
+        private readonly DispatcherTimer _satTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+
         // Kolekcije koje su vezane za tabele (ItemsSource u XAML-u)
         public ObservableCollection<AutorDTO> Autori { get; } = new ObservableCollection<AutorDTO>();
         public ObservableCollection<KnjigaDTO> Knjige { get; } = new ObservableCollection<KnjigaDTO>();
@@ -31,6 +36,7 @@ namespace GUI
         public MainWindow()
         {
             InitializeComponent();
+            PodesiStatusnuTraku();
 
             Width = SystemParameters.PrimaryScreenWidth * UDEO_EKRANA;
             Height = SystemParameters.PrimaryScreenHeight * UDEO_EKRANA;
@@ -86,6 +92,29 @@ namespace GUI
                 Posetioci.Add(new PosetilacDTO(posetilac, _posetilacController.GetAdresa(posetilac)));
             }
         }
+
+        // ===== Status bar (8.8) =====
+
+        private void PodesiStatusnuTraku()
+        {
+            // Naziv aplikacije se uzima iz naslova prozora, da postoji na jednom mestu
+            NazivAplikacijeText.Text = Title;
+            OsveziDatumIVreme();
+
+            _satTimer.Tick += (s, e) => OsveziDatumIVreme();
+            _satTimer.Start();
+
+            // Naziv aktivnog taba se ne postavlja ovde, vec bindingom u MainWindow.xaml (vidi komentar uz AktivniTabText)
+
+        }
+
+        private void OsveziDatumIVreme()
+        {
+            DateTime sada = DateTime.Now;
+            DatumVremeText.Text = $"{sada:dd.MM.yyyy}   {sada:HH:mm:ss}";
+        }
+
+
 
         // ===== Toolbar (8.7) =====
         // Iste metode koristi i meni (Student 1): File > New, Edit > Edit, Edit > Delete

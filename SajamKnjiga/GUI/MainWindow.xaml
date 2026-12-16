@@ -51,9 +51,26 @@
         </Border>
 
         <!-- #status_bar (8.8) - Student 1 -->
-        <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom" />
+        <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="NazivAplikacijeText" />
 
-        <!-- Centralni panel: poslednji element u DockPanel-u zauzima sav preostali prostor -->
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <!-- Naziv aktivnog taba se vezuje direktno za izabrani tab (binding), umesto da se 
+                     upisuje iz koda. TabControl prvi tab bira sam, tek posle konstruktora prozora, 
+                     pa ga kod pri pokretanju nije video.
+                     Binding WPF osvezava sam pri svakoj promeni taba, ukljucujuci i taj pocetni izbor. -->
+                <TextBlock x:Name="AktivniTabText" 
+                           Text="{Binding SelectedItem.Header, ElementName=GlavniTabovi}"/>
+            </StatusBarItem>
+            <!-- Poslednja stavka zauzima ostatak trake, pa se datum i vreme poravnavaju desno -->
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="DatumVremeText" />
+            </StatusBarItem>
+        </StatusBar>
+    
         <TabControl x:Name="GlavniTabovi">
 
             <TabItem x:Name="TabPosetioci" Header="Posetioci">
