@@ -11,6 +11,7 @@ namespace GUI
         public AutorController AutorController { get; private set; } = null!;
         public KnjigaController KnjigaController { get; private set; } = null!;
         public PosetilacController PosetilacController { get; private set; } = null!;
+        public IzdavacController IzdavacController { get; private set; } = null!;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -49,10 +50,12 @@ namespace GUI
             var autorService = new AutorService(autorDao, adresaDao, autorKnjigaDao, izdavacDao, knjigaDao);
             var knjigaService = new KnjigaService(knjigaDao, autorDao, izdavacDao, autorKnjigaDao, kupovinaDao, listaZeljaDao);
             var posetilacService = new PosetilacService(posetilacDao, adresaDao, kupovinaDao, listaZeljaDao, knjigaDao);
+            var izdavacService = new IzdavacService(izdavacDao, knjigaDao, autorDao, autorKnjigaDao);
 
             AutorController = new AutorController(autorService);
             KnjigaController = new KnjigaController(knjigaService);
             PosetilacController = new PosetilacController(posetilacService);
+            IzdavacController = new IzdavacController(izdavacService);
         }
     }
 }

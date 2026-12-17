@@ -20,6 +20,7 @@ namespace GUI
         private readonly AutorController _autorController;
         private readonly KnjigaController _knjigaController;
         private readonly PosetilacController _posetilacController;
+        private readonly IzdavacController _izdavacController;
 
         // Osvezava datum i vreme u status baru svake sekunde (8.8)
         private readonly DispatcherTimer _satTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -46,6 +47,7 @@ namespace GUI
             _autorController = app.AutorController;
             _knjigaController = app.KnjigaController;
             _posetilacController = app.PosetilacController;
+            _izdavacController = app.IzdavacController;
 
             // Prijava na promene: prozor -> kontroler -> servis -> DAO.Subject
             _autorController.Subscribe(this);
@@ -292,8 +294,30 @@ namespace GUI
             }
         }
 
-        private void DodajKnjigu() => NijeImplementirano();
-        private void IzmeniKnjigu() => NijeImplementirano();
+        private void DodajKnjigu()
+        {
+            KnjigaWindow dijalog = new KnjigaWindow(_knjigaController, _izdavacController) { Owner = this };
+            dijalog.ShowDialog();
+            // Tabelu ne osvezavamo rucno: KnjigaDAO javlja promenu i poziva Update() (Observer)
+        }
+        private void IzmeniKnjigu()
+        {
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show(this, "Oznacite knjigu u tabeli koju zelite da izmenite.", "Izmena knjige",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // Forma dobija NOVI DTO napravljen iz podataka u Core-u, a ne red iz tabele
+            // (isti razlog kao kod autora i posetilaca)
+            Knjiga? knjiga = _knjigaController.GetById(SelectedKnjiga.Id);
+            if (knjiga == null) return;
+            KnjigaDTO zaIzmenu = new KnjigaDTO(knjiga);
+
+            KnjigaWindow dijalog = new KnjigaWindow(_knjigaController, _izdavacController, zaIzmenu) { Owner = this };
+            dijalog.ShowDialog();
+        }
 
         private void NijeImplementirano()
         {
