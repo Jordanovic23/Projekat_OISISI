@@ -151,10 +151,37 @@ namespace GUI
                 ObrisiPosetioca();
         }
 
+        private void Sacuvaj_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(this, "Svi posetioci su sacuvani.", "Save", 
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
         // Pretraga je tacka 8.19 (posle KT2); polje i dugme postoje jer ih trazi 8.7
         private void Pretraga_Click(object sender, RoutedEventArgs e)
         {
             NijeImplementirano();
+        }
+
+        private void OtvoriPosetioce_Click(object sender, RoutedEventArgs e) => GlavniTabovi.SelectedItem = TabPosetioci;
+        private void OtvoriKnjige_Click(object sender, RoutedEventArgs e) => GlavniTabovi.SelectedItem = TabKnjige;
+        private void OtvoriAutore_Click(object sender, RoutedEventArgs e) => GlavniTabovi.SelectedItem = TabAutori;
+
+        private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(this, "Prikaz izdavaca jos nije implementiran.", "Izdavaci",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void Zatvori_Click(object sender, RoutedEventArgs e) => Close();
+        private void About_Click(object sender, RoutedEventArgs e) 
+        {
+            string tekst =
+                "Sajam Knjiga, verzija 1.0\n\n" +
+                "Aplikacija za evidentiranje posetilaca, autora, knjiga i izdavaca na sajmu knjiga.\n\n" +
+                "Bogdan Rakic: student 3. godine fakulteta tehnickih nauka\n" +
+                "Aleksa Antic: student 3. godine fakulteta tehnickih nauka";
+            MessageBox.Show(this, tekst, "About", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         // ----- Autori i knjige (Student 2) -----
@@ -193,6 +220,7 @@ namespace GUI
             dijalog.ShowDialog();
         }
         
+
         // 8.11: izmena oznacenog posetioca, dijalog centriran u odnosu na glavni prozor
         private void IzmeniPosetioca()
         {
